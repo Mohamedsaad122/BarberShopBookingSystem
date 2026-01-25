@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { useState } from "react";
 import { Button } from "../components/button";
 import { Input } from "../components/input";
@@ -20,15 +21,32 @@ export function Register() {
     const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [error, setError] = useState("");
+
+    const { register } = useAuth();
+    const navigate = useNavigate();
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log("Registration attempt:", {
-            name,
-            email,
-            phone,
-            password,
-        });
+        setError("");
+
+        if (password.length < 6) {
+            setError("Password must be at least 6 characters");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            setError("Passwords do not match");
+            return;
+        }
+
+        const result = register({ name, email, phone, password });
+
+        if (result.success) {
+            navigate("/booking");
+        } else {
+            setError(result.message);
+        }
     };
 
     return (
@@ -50,6 +68,11 @@ export function Register() {
 
                 <CardContent>
                     <form onSubmit={handleSubmit} className="space-y-4">
+                        {error && (
+                            <div className="bg-red-500/10 border border-red-500/50 text-red-500 text-sm p-3 rounded-md text-center">
+                                {error}
+                            </div>
+                        )}
                         <div className="space-y-2">
                             <Label htmlFor="name">Full Name</Label>
                             <Input

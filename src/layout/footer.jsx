@@ -11,7 +11,7 @@ export function Footer() {
           <div>
             <div className="flex items-center space-x-2 mb-4">
               <Scissors className="h-6 w-6 text-[#D4AF37]" />
-              <span className="text-xl font-bold text-white">Elite Cuts</span>
+              <span className="text-xl font-bold text-white">ElMoo Style</span>
             </div>
             <p className="text-gray-400 mb-4">
               Premium grooming experience for the modern gentleman.

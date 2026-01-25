@@ -1,11 +1,13 @@
 import { Clock, MapPin, Scissors, Star } from "lucide-react";
 import { Card, CardContent } from "../components/card";
 import { ImageWithFallback } from "../components/ImageWithFallback"
-import { Link } from "react-router-dom"
+import { Link  } from "react-router-dom"
 import { Button } from "../components/button";
 import { motion } from "framer-motion";
 
 export default function LandingPage() {
+
+
   const services = [
     { name: 'Classic Haircut', description: 'Traditional cut styled to perfection', duration: '30 min', price: '$35' },
     { name: 'Beard Trim & Shaping', description: 'Expert beard grooming and styling', duration: '20 min', price: '$25' },
@@ -78,7 +80,7 @@ export default function LandingPage() {
           </motion.p>
           <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.6 }}>
             <Link to="/booking">
-              <button className="bg-[#D4AF37] hover:bg-[#E5C14D] text-black px-4 py-2 text-lg rounded-md cursor-pointer">
+              <button className="bg-[#D4AF37] hover:bg-[#E5C14D] text-black px-4 py-2 text-xl font-semibold rounded-md cursor-pointer">
                 Book Appointment
               </button>
             </Link>
